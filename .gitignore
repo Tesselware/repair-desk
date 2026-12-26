@@ -1,0 +1,16 @@
+# Ignore build output and local history
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+coverage/
+*.tmp
+*.log
+
+release/**/*.zip
+release/**/*.exe
+artifacts/**/*.zip
+artifacts/**/*.exe
+
