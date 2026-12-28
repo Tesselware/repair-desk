@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg" width="72" alt="Tesselware" />
+</p>
 # Tesselware Repair Desk
 
 Repair Desk 0.3.0 is a local-first Windows 11 diagnostic and recovery desk from Tesselware Labs. It collects system indicators, builds an explicit plan, exports reports, manages local history with backup and undo, and can call Windows SystemRestore WMI when the process is already elevated.
