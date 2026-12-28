@@ -2,7 +2,7 @@ param(
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
     [string]$Runtime = "win-x64",
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.3.0",
     [switch]$SelfContained
 )
 
@@ -34,3 +34,5 @@ if ($SelfContained) {
 
 dotnet @publishArgs
 Write-Host "Published $Version to $publishDir"
+
+

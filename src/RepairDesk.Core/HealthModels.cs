@@ -1,20 +1,5 @@
 namespace Tesselware.RepairDesk.Core;
 
-public enum HealthState
-{
-    Good,
-    Attention,
-    Info
-}
-
-public enum AppSection
-{
-    Overview,
-    Scan,
-    History,
-    Settings
-}
-
 public sealed record HealthCheckItem(
     string Key,
     string Title,

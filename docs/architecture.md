@@ -97,7 +97,7 @@ The JSON file is a local report store. It does not contain document contents, us
 
 ## Future privileged boundary
 
-Repair operations are outside the MVP. When they are introduced, the UI must communicate with a separate worker through a versioned IPC contract. The worker must accept an allowlist of operation IDs and structured parameters. It must create a plan hash, perform a preflight check, request elevation only at execution time, and record each step in an audit log.
+High-risk repair operations remain isolated behind explicit services. When more operations are introduced, the UI must communicate with a separate worker through a versioned IPC contract. The worker must accept an allowlist of operation IDs and structured parameters. It must create a plan hash, perform a preflight check, request elevation only at execution time, and record each step in an audit log.
 
 The UI must never accept a free-form command or construct a shell command from user input. An operation that cannot provide a preview, a rollback description, or a specific confirmation message stays out of the product.
 
@@ -108,3 +108,24 @@ The UI must never accept a free-form command or construct a shell command from u
 - A local history file is not encrypted. It contains only diagnostic values.
 - The app currently uses WPF because the WinUI 3 workload is unavailable in this environment.
 - The resource dictionaries provide the Russian surface. English localization is planned but not included in this MVP.
+
+
+## Release 0.3.0 additions
+
+`SettingsService` persists theme and selected profile. `ProfileService` stores named diagnostic profiles with explicit check keys. The scan service filters the read-only snapshot by the active profile and uses `GetPhysicallyInstalledSystemMemory` with a managed fallback.
+
+`RepairActionService` is the current write boundary. It can write a user-selected JSON report and clear the local history file after creating a same-directory backup. `HistoryService.RestoreBackupAsync` accepts only backups inside the Repair Desk data directory. These operations are local application data changes, so they do not require elevation.
+
+The plan exposes a Windows restore point action through a dedicated service. It runs only from an already elevated process and reports the WMI result. Future orchestration can move it to a separate worker after the audit and recovery flow are finalized.
+
+`MainViewModel` owns the plan selection, execution log, undo state and keyboard commands. The shell binds to `Ctrl+R`, `Ctrl+1` through `Ctrl+6`, `Ctrl+Shift+E` and `Esc`.
+
+
+## Release 0.3.0 additions
+
+`WindowsRestorePointService` uses the Windows `SystemRestore` WMI class through `System.Management`. The plan exposes the action only when Windows is supported and the current process is elevated. Execution still asks for an explicit confirmation and reports the WMI return code.
+
+`AppSettings.HasCompletedOnboarding` drives a first-run card that explains local-only behavior before the first scan. Existing settings files deserialize with the safe default and can complete onboarding without migration.
+
+History persistence now uses a schema-versioned document. Legacy bare-array history files remain readable. A malformed history file is quarantined with a `.corrupt-*` suffix before the app starts a fresh local document.
+

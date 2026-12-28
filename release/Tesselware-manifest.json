@@ -1,14 +1,14 @@
 {
   "brand": "Tesselware Labs",
   "product": "19-repair-desk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "platform": "win-x64",
   "artifacts": [
     {
       "kind": "portable-zip",
-      "path": "release\\packages\\Tesselware-RepairDesk-0.1.0-win-x64-portable.zip",
-      "sha256": "BDEFB4C8CBFE68FDCA368A1EC1D1A0C42E80F066B2189C0F613F5EC90943E4BA",
-      "bytes": 69995098
+      "path": "release\\packages\\Tesselware-RepairDesk-0.2.0-win-x64-portable.zip",
+      "sha256": "10A73D145A907FC492F2011690B6C573EF408D66EBDA57BB44450E0D1D4E7ED4",
+      "bytes": 70029166
     },
     {
       "kind": "installer-exe",
@@ -17,5 +17,5 @@
       "bytes": 51098790
     }
   ],
-  "generatedAt": "2026-12-26T04:08:58.8066460Z"
+  "generatedAt": "2026-12-28T08:10:56.3337397Z"
 }

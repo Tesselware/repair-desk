@@ -34,3 +34,26 @@ The desktop session runs several Tesselware utilities with always-on-top windows
 
 No global display scaling setting was changed. The 125% and 200% entries are smoke checks based on WPF device-independent layout, not a full DPI matrix run.
 
+
+
+## 0.3.0 checks added by code and fixtures
+
+- Plan action definitions were checked for available, blocked and undo-capable states.
+- Persistence fixtures cover settings, profiles, history backup and restore, and JSON report export.
+- The dark-theme primary button contrast fix remains in place for the expanded plan and execution surfaces.
+
+## Release 0.3.0 GUI pass
+
+- Overview screenshot passed in light theme with profile card and plan entry point.
+- Plan screenshot passed with two available local actions and one blocked Windows restore-point preview.
+- Execution screenshot passed with empty execution state and disabled undo.
+- Settings screenshot passed with persistent profile selector and theme controls.
+- Dark overview screenshot passed with readable cyan primary action text and visible focus/selection states.
+- Dark settings screenshot initially exposed white TextBox and ComboBox surfaces. `Theme.Common.xaml` now provides surface, foreground and border tokens for TextBox, ComboBox, ComboBoxItem, ListBoxItem and CheckBox.
+
+
+## Release 0.3.0 checks
+
+- First-run onboarding card is bound to `HasCompletedOnboarding` and has a real persistence command.
+- Restore-point action is disabled in the non-elevated QA session and stays explicit in the plan.
+- The final Debug build and all 9 tests pass after adding the WMI dependency and schema recovery.

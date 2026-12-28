@@ -84,3 +84,17 @@ The layout keeps wider button padding and wraps supporting text. This gives the 
 - A scan can be repeated after completion.
 - History clearing is explicit and available from both settings and history.
 - A scan failure leaves the device unchanged and presents a retry path.
+
+
+## 0.3.0 flow additions
+
+The shell now includes Plan and Execution sections. Plan rows use checkboxes, risk labels, consequence text and a disabled state for blocked operations. Execution shows one result per selected action and offers undo only when the action returned a verified local backup.
+
+Settings adds persistent diagnostic profiles. Keyboard shortcuts provide fast access to the primary scan and report export without bypassing the same command and confirmation paths used by buttons.
+
+
+## Release 0.3.0 first-run and recovery states
+
+A first-run card explains local storage and the read-only scan before the first action. The user can dismiss it and continue to the overview.
+
+The restore-point plan row shows as available only when the current process is elevated. A non-elevated session sees the consequence and a disabled state. Corrupt local history is recovered without a modal failure loop.

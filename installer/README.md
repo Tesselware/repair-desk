@@ -7,13 +7,13 @@ The repository includes `Tesselware.RepairDesk.iss` for Inno Setup. The current 
 1. Publish the release files.
 
 ```powershell
-.\scripts\publish.ps1 -Version 0.1.0 -Runtime win-x64 -SelfContained
+.\scripts\publish.ps1 -Version 0.3.0 -Runtime win-x64 -SelfContained
 ```
 
 2. Build the installer when Inno Setup is installed and `iscc` is on `PATH`.
 
 ```powershell
-.\scripts\build-installer.ps1 -Version 0.1.0
+.\scripts\build-installer.ps1 -Version 0.3.0
 ```
 
 The installer output goes to `release\installer`. The default install location is `{autopf}\Tesselware\Repair Desk` and the installer does not require administrator rights.
@@ -24,4 +24,7 @@ Use Windows Installed apps or the generated uninstaller. Repair Desk history is 
 
 ## Limitation
 
-The MVP does not include a signed installer or code-signing certificate. Inno Setup is an optional release tool and is not required for the portable ZIP.
+Release 0.3.0 does not include a signed installer or code-signing certificate. Inno Setup is an optional release tool and is not required for the portable ZIP.
+
+
+

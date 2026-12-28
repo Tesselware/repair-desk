@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.3.0",
     [string]$Runtime = "win-x64",
     [switch]$SelfContained
 )
@@ -18,3 +18,5 @@ if (Test-Path -LiteralPath $zipPath) {
 }
 Compress-Archive -Path (Join-Path $publishDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
 Write-Host "Created $zipPath"
+
+

@@ -61,3 +61,18 @@ The following actions are blocked from the MVP.
 ## Release gates for repair features
 
 Before a state-changing operation enters the product, it needs a read-only preview, a specific user confirmation, a backup or restore story, a tested undo path where technically possible, an audit entry, and a failure mode that leaves the rest of the plan understandable. If one of these pieces is missing, the operation stays in diagnostics.
+
+
+## 0.3.0 write-flow boundary
+
+The release has two real write flows. Report export writes a JSON file chosen through the standard save dialog. Local-history clearing creates a backup in the same Repair Desk data directory before deleting the history file. The execution screen shows the result and exposes undo for the latter.
+
+The Windows restore point action is available only when the process is already elevated. It uses the SystemRestore WMI API, asks for confirmation, rejects non-zero return codes and never executes arbitrary commands.
+
+
+## Release 0.3.0 system action
+
+The restore-point path is a real Windows API integration through `SystemRestore` WMI. It requires Windows and an administrator token. The app does not auto-elevate, runs a confirmation dialog immediately before the call, and treats every non-zero WMI return code as failure. The action has no false success state and no claim of undo inside Repair Desk.
+
+Corrupt history is quarantined rather than overwritten. This preserves the original bytes for support and keeps the app able to create a fresh document.
+

@@ -1,29 +1,31 @@
 # Roadmap
 
-## Done in the MVP
+## Release 0.3.0
 
-- WPF shell with Fluent-inspired light and dark themes
-- Russian resource dictionary and local-first copy
-- Overview, scan, history and settings sections
-- Read-only system health snapshot
-- Cancellation and visible loading states
-- Local JSON history with bounded retention
-- Core policy unit tests
-- Architecture, UX and threat model documents
-- CI workflow and PowerShell build scripts
+- Profile-aware diagnostics
+- Persistent settings and theme choice
+- Repair plan with explicit consequences and risk labels
+- Local JSON report export
+- Local history clearing with backup and undo
+- Execution log and error state
+- Keyboard shortcuts for navigation, scanning and export
+- Windows physical-memory API read
+- Persistence and repair-flow integration fixtures
+- Real SystemRestore WMI path with administrator preflight
 
 ## Next
 
-- Add an English resource dictionary and a language switch
-- Replace the approximate memory indicator with a documented native metric
-- Add richer read-only diagnostics for services, Windows Update and component store
-- Add snapshot export with an explicit destination and redaction preview
-- Add visual regression checks on 100%, 125% and 150% scaling
+- English resource dictionary and language switch
+- A richer read-only component store and Windows Update diagnostic adapter
+- Export redaction preview and signed report metadata
+- Visual regression checks on isolated 100%, 125% and 200% display profiles
 
-## Repair phase after the safety review
+## Repair worker phase
 
-- Define a versioned repair plan format
-- Add a separate worker process with a strict operation allowlist
+- Define a versioned repair plan contract
+- Add a separate signed worker with a strict operation allowlist
 - Add preflight, backup and undo support per operation
 - Add elevation only at execution time
-- Add an audit timeline and recovery guidance
+- Add a separate worker for restore-point orchestration and recovery guidance
+- Add audit timeline and recovery guidance
+

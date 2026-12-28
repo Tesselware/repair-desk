@@ -2,7 +2,7 @@
 #define AppPublisher "Tesselware Labs"
 #define AppExeName "Tesselware.RepairDesk.exe"
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.3.0"
 #endif
 
 [Setup]
@@ -34,3 +34,5 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
+
+

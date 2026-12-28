@@ -299,3 +299,9 @@ Cancelled -> PlanReview или CompletedWithWarning
 3. Перечень операций первой версии и допустимые сценарии отката.
 4. Политика хранения журналов и наличие добровольной отправки отчёта в поддержку.
 5. Название продукта после завершения временного брендинга Tesselware Labs.
+
+
+## 0.3.0 implementation note
+
+The first runnable write flows are local and reversible. Report export and history clearing stay outside the Windows system boundary. The plan exposes a blocked restore-point preview so users can see the intended product direction without granting the MVP unverified elevation or rollback behavior.
+

@@ -1,17 +1,21 @@
+using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Security;
 using Microsoft.Win32;
-using System.Globalization;
-using System.Runtime.InteropServices;
 using Tesselware.RepairDesk.Core;
 
 namespace Tesselware.RepairDesk.Services;
 
 public sealed class SystemHealthService
 {
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetPhysicallyInstalledSystemMemory(out ulong totalMemoryInKilobytes);
+
     public async Task<SystemHealthSnapshot> CollectSnapshotAsync(
         IProgress<double>? progress = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        DiagnosticProfile? profile = null)
     {
         progress?.Report(0.08);
         await Task.Delay(180, cancellationToken);
@@ -26,12 +30,9 @@ public sealed class SystemHealthService
         await Task.Delay(180, cancellationToken);
 
         var memory = GC.GetGCMemoryInfo();
-        var totalMemory = memory.TotalAvailableMemoryBytes;
-        var availableMemory = memory.TotalAvailableMemoryBytes - memory.HeapSizeBytes;
-        if (availableMemory < 0)
-        {
-            availableMemory = 0;
-        }
+        var totalMemory = ReadPhysicalMemoryBytes() ?? memory.TotalAvailableMemoryBytes;
+        var availableMemory = Math.Max(0, memory.TotalAvailableMemoryBytes - memory.HeapSizeBytes);
+        availableMemory = Math.Min(availableMemory, totalMemory);
 
         var systemRoot = Path.GetPathRoot(Environment.SystemDirectory) ?? "C:\\";
         var systemDrive = new DriveInfo(systemRoot);
@@ -49,6 +50,12 @@ public sealed class SystemHealthService
             new("memory", "Память", FormatMemory(availableMemory, totalMemory), HealthPolicy.GetMemoryState(GetRatio(availableMemory, totalMemory)), FormatPercent(availableMemory, totalMemory))
         };
 
+        var enabledKeys = profile?.EnabledCheckKeys?.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (enabledKeys is { Count: > 0 })
+        {
+            checks = checks.Where(check => enabledKeys.Contains(check.Key)).ToList();
+        }
+
         progress?.Report(1.0);
         return new SystemHealthSnapshot(
             DateTimeOffset.Now,
@@ -60,6 +67,24 @@ public sealed class SystemHealthService
             freeBytes,
             totalBytes,
             checks);
+    }
+
+    private static long? ReadPhysicalMemoryBytes()
+    {
+        try
+        {
+            return GetPhysicallyInstalledSystemMemory(out var kilobytes)
+                ? checked((long)kilobytes * 1024)
+                : null;
+        }
+        catch (OverflowException)
+        {
+            return null;
+        }
+        catch (DllNotFoundException)
+        {
+            return null;
+        }
     }
 
     private static string ReadWindowsProductName()
@@ -78,7 +103,7 @@ public sealed class SystemHealthService
         }
         catch (SecurityException)
         {
-            // Registry access is read-only and optional for the MVP.
+            // Registry access is read-only and optional.
         }
 
         return $"Windows {Environment.OSVersion.Version}";
@@ -121,5 +146,3 @@ public sealed class SystemHealthService
             : $"{uptime.Minutes} мин.";
     }
 }
-
-

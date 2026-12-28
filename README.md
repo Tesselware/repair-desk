@@ -1,10 +1,8 @@
 # Tesselware Repair Desk
-[Product page](https://tesselware.github.io/site/apps/repair-desk/) · [Latest release](https://github.com/Tesselware/repair-desk/releases/latest) · [Actions](https://github.com/Tesselware/repair-desk/actions)
 
+Repair Desk 0.3.0 is a local-first Windows 11 diagnostic and recovery desk from Tesselware Labs. It collects system indicators, builds an explicit plan, exports reports, manages local history with backup and undo, and can call Windows SystemRestore WMI when the process is already elevated.
 
-Version 0.1.0 is a local-first Windows 11 diagnostic shell from Tesselware Labs. The app gathers a few system indicators, shows them in a Fluent-inspired WPF interface, and stores the completed snapshot in the current user's local profile.
-
-The app runs in read-only mode. It does not repair Windows, request administrator rights, modify the registry, change services, execute shell commands, or send telemetry.
+The product keeps high-risk Windows changes behind preview and confirmation. The current release never modifies the registry, services, drivers, Windows Update state or system files. Its one system write is an explicit Windows restore-point call that requires an already elevated process and reports the WMI result.
 
 ## Requirements
 
@@ -15,65 +13,71 @@ The app runs in read-only mode. It does not repair Windows, request administrato
 
 ## Build and run
 
-Build the solution
-
 ```powershell
 dotnet build .\Tesselware.RepairDesk.sln --configuration Release
-```
-
-Run the tests
-
-```powershell
 dotnet test .\Tesselware.RepairDesk.sln --configuration Release
-```
-
-Launch the app
-
-```powershell
 dotnet run --project .\src\RepairDesk.App\RepairDesk.App.csproj --configuration Release
 ```
 
-The executable is written to `src\RepairDesk.App\bin\Release\net8.0-windows\Tesselware.RepairDesk.exe` after a build.
+## Product flow
 
-## Portable release
+1. Choose a diagnostic profile.
+2. Run the read-only Windows health scan.
+3. Review the snapshot and open the repair plan.
+4. Select an available action and read its consequence.
+5. Export a JSON report or clear local history with a backup.
+6. Use undo to restore the most recent local-history backup.
+
+The plan also shows a preview-only Windows restore point action. It is intentionally blocked until the project has a signed elevation worker and a tested rollback story.
+
+## Release packaging
 
 Create a self-contained win-x64 ZIP
 
 ```powershell
-.\scripts\package.ps1 -Version 0.1.0 -Runtime win-x64 -SelfContained
+.\scripts\package.ps1 -Version 0.3.0 -Runtime win-x64 -SelfContained
 ```
 
-The package is written to `release\packages\Tesselware-RepairDesk-0.1.0-win-x64-portable.zip`.
+The package is written to `release\packages\Tesselware-RepairDesk-0.3.0-win-x64-portable.zip`.
 
-## Installer source
+Build the installer when Inno Setup is available
 
-`installer\Tesselware.RepairDesk.iss` is the reproducible Inno Setup source. Run `scripts\build-installer.ps1` when `iscc` is installed. The current development environment does not include Inno Setup, so the portable ZIP is the release artifact produced locally.
+```powershell
+.\scripts\build-installer.ps1 -Version 0.3.0
+```
 
-## What the MVP checks
+`installer\Tesselware.RepairDesk.iss` remains the reproducible source when `iscc` is unavailable.
 
-- Windows product name and display version
-- Operating system architecture
-- Approximate time since the last Windows start
-- Process-visible memory estimate
+## Persistence
+
+- `%LocalAppData%\Tesselware\RepairDesk\history.json` stores bounded diagnostic runs.
+- `settings.json` stores theme and selected profile.
+- `profiles.json` stores user-created diagnostic profiles.
+- `history.backup-*.json` files are created before local-history clearing.
+
+## What the Windows scan reads
+
+- Windows product name and display version from a fixed registry key
+- OS architecture
+- Uptime
+- Physical memory estimate through the Windows kernel API with a managed fallback
 - Free and total capacity on the system drive
-
-Completed scans are stored at `%LocalAppData%\Tesselware\RepairDesk\history.json`.
 
 ## Project map
 
-- `src/RepairDesk.Core` contains the platform-neutral health model and policy.
-- `src/RepairDesk.App` contains the WPF shell, resources, services and view model.
-- `tests/RepairDesk.Core.Tests` contains policy tests.
-- `docs/architecture.md` describes modules, Windows APIs and data flow.
-- `docs/ux-ui.md` documents the Fluent UI surface and interaction states.
-- `docs/threat-model.md` defines the safe MVP boundary.
-- `docs/visual-qa.md` records the release GUI checks and environment limits.
+- `src/RepairDesk.Core` contains domain models and health policy.
+- `src/RepairDesk.App` contains the WPF shell, services, resource dictionaries and view model.
+- `tests/RepairDesk.Core.Tests` contains policy and persistence integration tests.
+- `docs/architecture.md` describes modules, APIs, persistence and the safe write boundary.
+- `docs/ux-ui.md` documents the Fluent desktop surface and interaction states.
+- `docs/threat-model.md` defines the safe repair boundary.
+- `docs/visual-qa.md` records GUI checks and environment limits.
 - `LICENSE` contains the MIT license.
 - `PRIVACY.md` describes local data handling.
 
 ## Design notes
 
-The machine does not have the WinUI 3 workload installed, so the MVP uses WPF on .NET 8 with native Windows controls and local resource dictionaries. The application keeps system-facing behavior in `SystemHealthService`, which leaves room for a later WinUI 3 shell or a separate privileged worker.
+The machine does not have the WinUI 3 workload installed, so the release uses WPF on .NET 8 with native Windows controls and local resource dictionaries. A QA-only `--qa-topmost` flag exists for isolated window inspection. Normal launches are not always-on-top.
 
 Brand decisions use `A:\20ads\BRAND.md` as the source. The project name and visual identity remain temporary.
 
