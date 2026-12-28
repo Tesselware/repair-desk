@@ -1,4 +1,6 @@
 # Tesselware Repair Desk
+[Product page](https://tesselware.github.io/site/apps/repair-desk/) · [Latest release](https://github.com/Tesselware/repair-desk/releases/latest) · [Actions](https://github.com/Tesselware/repair-desk/actions)
+
 
 Version 0.1.0 is a local-first Windows 11 diagnostic shell from Tesselware Labs. The app gathers a few system indicators, shows them in a Fluent-inspired WPF interface, and stores the completed snapshot in the current user's local profile.
 
@@ -74,3 +76,4 @@ Completed scans are stored at `%LocalAppData%\Tesselware\RepairDesk\history.json
 The machine does not have the WinUI 3 workload installed, so the MVP uses WPF on .NET 8 with native Windows controls and local resource dictionaries. The application keeps system-facing behavior in `SystemHealthService`, which leaves room for a later WinUI 3 shell or a separate privileged worker.
 
 Brand decisions use `A:\20ads\BRAND.md` as the source. The project name and visual identity remain temporary.
+
